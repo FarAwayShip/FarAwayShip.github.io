@@ -1,193 +1,508 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <meta charset='utf-8'>
-  <meta name='viewport' content='width=device-width'>
-  <title>Privacy Policy</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy | Auto Clicker</title>
   <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-page-light: #f8fafc;
+      --bg-page-dark: #0f172a;
+      --bg-surface-light: #ffffff;
+      --bg-surface-dark: #1e293b;
+      --bg-callout-light: #eff6ff;
+      --bg-callout-dark: #172554;
+
+      --text-primary-light: #0f172a;
+      --text-primary-dark: #f1f5f9;
+      --text-muted-light: #475569;
+      --text-muted-dark: #94a3b8;
+
+      --accent-light: #1d4ed8;
+      --accent-dark: #60a5fa;
+      --border-light: #cbd5e1;
+      --border-dark: #334155;
+
+      --bg-page: var(--bg-page-light);
+      --bg-surface: var(--bg-surface-light);
+      --bg-callout: var(--bg-callout-light);
+      --text-primary: var(--text-primary-light);
+      --text-muted: var(--text-muted-light);
+      --accent: var(--accent-light);
+      --border: var(--border-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: var(--bg-page-dark);
+        --bg-surface: var(--bg-surface-dark);
+        --bg-callout: var(--bg-callout-dark);
+        --text-primary: var(--text-primary-dark);
+        --text-muted: var(--text-muted-dark);
+        --accent: var(--accent-dark);
+        --border: var(--border-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+        --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+        --bg-callout: light-dark(var(--bg-callout-light), var(--bg-callout-dark));
+        --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+      }
+    }
+
+    html {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
     body {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      padding: 1em;
+      margin: 0;
+      padding: clamp(0.75rem, 2.5dvw, 2rem) clamp(0.75rem, 2.5dvw, 1.5rem);
+    }
+
+    .container {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 72rem;
+      margin-inline: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(1.25rem, 3.5dvw, 2.75rem);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      padding-block-end: 1rem;
+      margin-block-end: 1.5rem;
+      border-block-end: 1px solid var(--border);
+      font-size: 0.9375rem;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 24px;
+      padding-block: 0.25rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .site-nav a[aria-current="page"] {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    .doc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem 2.5rem;
+      align-items: start;
+    }
+
+    .toc {
+      box-sizing: border-box;
+      padding: 1rem 1.125rem;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9375rem;
+    }
+
+    .toc-title {
+      margin-block: 0 0.625rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: grid;
+      gap: 0.375rem;
+    }
+
+    .toc a {
+      display: inline-block;
+      padding-block: 0.125rem;
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 900px) {
+      .doc-layout {
+        grid-template-columns: 16rem minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 1.5rem;
+      }
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.625rem, 1.25rem + 1.5dvw, 2.25rem);
+      line-height: 1.2;
+      margin-block: 0 0.5rem;
+      text-wrap: balance;
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      margin-block: 0 1.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.1875rem, 1.05rem + 0.5dvw, 1.375rem);
+      line-height: 1.3;
+      margin-block: 2rem 0.75rem;
+      text-wrap: balance;
+      scroll-margin-top: 1.5rem;
+    }
+
+    section:first-child h2 {
+      margin-block-start: 0;
+    }
+
+    p,
+    li {
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+
+    ul {
+      padding-inline-start: 1.375rem;
+    }
+
+    li + li {
+      margin-block-start: 0.5rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.2em;
+    }
+
+    :where(a, button):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .callout {
+      background-color: var(--bg-callout);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.125rem;
+      margin-block: 1.25rem;
+    }
+
+    .callout p {
+      margin: 0;
+    }
+
+    .callout p + p {
+      margin-block-start: 0.5rem;
+    }
+
+    footer {
+      margin-block-start: 2.5rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    @media (forced-colors: active) {
+      .container,
+      .site-nav,
+      .toc,
+      footer {
+        border-color: CanvasText;
+      }
+
+      .callout {
+        border-inline-start-color: Highlight;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+
+      .container {
+        border: none;
+        padding: 0;
+      }
+
+      .site-nav,
+      .toc {
+        display: none;
+      }
     }
   </style>
 </head>
 
 <body>
-  <strong>Privacy Policy</strong>
-  <p>
-    This application - <b>Auto Clicker</b> is built by <b>Manh Pham</b> as
-    a Free app. This SERVICE is provided by
-    Pham Manh at no cost and is intended for use as
-    is.
-  </p>
-  <p>
-    This page is used to inform visitors regarding my
-    policies with the collection, use, and disclosure of Personal
-    Information if anyone decided to use my Service.
-  </p>
-  <p>
-    If you choose to use my Service, then you agree to
-    the collection and use of information in relation to this
-    policy. The Personal Information that I collect is
-    used for providing and improving the Service. I will not use or share your information with
-    anyone except as described in this Privacy Policy.
-  </p>
-  <p>
-    The terms used in this Privacy Policy have the same meanings
-    as in our Terms and Conditions, which is accessible at
-    Auto Clicker unless otherwise defined in this Privacy Policy.
-  </p>
-  <p><strong>Information Collection and Use</strong></p>
-  <p>
-    For a better experience, while using our Service, I
-    may require you to provide us with certain personally
-    identifiable information, including but not limited to Pham Van Manh. The information that
-    I request will be retained on your device and is not collected by me in any way.
-  </p>
-  <div>
-    <p>
-      The app does use third party services that may collect
-      information used to identify you.
-    </p>
-    <p>
-      Link to privacy policy of third party service providers used
-      by the app
-    </p>
-    <ul>
-      <!---->
-      <li><a href="https://support.google.com/analytics/answer/4597324?hl=en">Google Analytic</a></li>
-      <li><a href="https://support.google.com/admob/answer/6128543?hl=en" target="_blank"
-          rel="noopener noreferrer">AdMob</a></li>
-      <li><a target="_blank" href="https://consumer.huawei.com/minisite/cloudservice/privacy/index.htm">Huawei Ads
-          Kit</a></li>
-      <li><a target="_blank"
-          href="https://developer.huawei.com/consumer/en/doc/development/HMS-Plugin-Guides/report-policy-0000001050139650">Huawei
-          Analytic</a></li>
+  <div class="container">
+    <header>
+      <nav class="site-nav" aria-label="Legal documents">
+        <a href="auto_clicker.html" aria-current="page">Privacy Policy</a>
+        <a href="../terms/auto_clicker.html">Terms of Service</a>
+      </nav>
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        App: <strong>Auto Clicker</strong> (<code>com.plitto.autoscroll.autoclicker</code>) &middot;
+        Effective date: <time datetime="2026-12-03">December 3, 2026</time>
+      </p>
+    </header>
 
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-      <!---->
-    </ul>
+    <div class="doc-layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#intro-heading">Introduction</a></li>
+          <li><a href="#accessibility-heading">AccessibilityService &amp; Permissions</a></li>
+          <li><a href="#collection-heading">Information &amp; Local Data</a></li>
+          <li><a href="#third-party-heading">Third-Party Services</a></li>
+          <li><a href="#log-data-heading">Log Data &amp; Diagnostics</a></li>
+          <li><a href="#cookies-heading">Cookies &amp; Ad Identifiers</a></li>
+          <li><a href="#service-providers-heading">Service Providers</a></li>
+          <li><a href="#security-heading">Security</a></li>
+          <li><a href="#links-heading">Links to Other Sites</a></li>
+          <li><a href="#children-heading">Children&rsquo;s Privacy</a></li>
+          <li><a href="#changes-heading">Changes to This Policy</a></li>
+          <li><a href="#contact-heading">Contact Us</a></li>
+        </ol>
+      </nav>
+
+      <main>
+      <section aria-labelledby="intro-heading">
+        <h2 id="intro-heading">1. Introduction</h2>
+        <p>
+          <strong>Auto Clicker</strong> is developed and provided by <strong>Manh Pham</strong>
+          (<strong>FarawayShip</strong>) as an ad-supported application with optional one-time in-app purchases
+          (such as removing ads and unlocking VIP features). This Service is provided as is.
+        </p>
+        <p>
+          This Privacy Policy explains how information is handled when you use Auto Clicker. By choosing to use the
+          Service, you agree to the practices described in this policy. Capitalized terms not defined here have the
+          meanings set out in our <a href="../terms/auto_clicker.html">Terms of Service</a>.
+        </p>
+      </section>
+
+      <section aria-labelledby="accessibility-heading">
+        <h2 id="accessibility-heading">2. AccessibilityService API &amp; Device Permissions</h2>
+        <div class="callout">
+          <p>
+            <strong>Important Accessibility Disclosure:</strong> Auto Clicker uses Android's
+            <code>AccessibilityService</code> API solely to perform automated tap and swipe gestures that you
+            explicitly configure and start on your device.
+          </p>
+          <p>
+            We do <strong>not</strong> use the <code>AccessibilityService</code> API to collect, read, record,
+            store, or transmit personal or sensitive user data, screen contents, passwords, messages, or keystrokes.
+          </p>
+        </div>
+        <p>Depending on the features you use, the app may request the following permissions:</p>
+        <ul>
+          <li>
+            <strong>Accessibility Service:</strong> Required to dispatch automated tap and swipe gestures across other
+            apps according to your active script. You can disable this permission at any time in your Android
+            Accessibility Settings.
+          </li>
+          <li>
+            <strong>Display Over Other Apps (Overlay):</strong> Required to display the floating control panel and
+            touch/swipe target markers on screen while using the app.
+          </li>
+          <li>
+            <strong>Storage / File Access (Optional):</strong> Used only when you choose to save, import, or export
+            your automation script files on your device.
+          </li>
+          <li>
+            <strong>Vibration &amp; Network Access:</strong> Used for tactile feedback, checking for app updates,
+            delivering ads, processing in-app purchases, and sending diagnostics or feedback you initiate.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="collection-heading">
+        <h2 id="collection-heading">3. Information Collection and Local Data</h2>
+        <p>
+          Auto Clicker does not require account registration, and I do not operate personal servers to store your
+          automation scripts or personal profile data.
+        </p>
+        <ul>
+          <li>
+            <strong>Local App Data:</strong> Your automation scripts (tap/swipe coordinates, intervals, durations, and
+            preferences) are stored locally on your device.
+          </li>
+          <li>
+            <strong>Voluntary Feedback:</strong> If you choose to submit feedback through the in-app feedback form,
+            the information you enter (such as the app or game name and your comments) is sent via Firebase Analytics
+            solely to help troubleshoot compatibility issues and improve the Service. Please avoid including sensitive
+            personal information in feedback comments.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="third-party-heading">
+        <h2 id="third-party-heading">4. Third-Party Services</h2>
+        <p>
+          The app uses trusted third-party SDKs and services that may collect technical identifiers, usage data,
+          crash diagnostics, or advertising signals in accordance with their own privacy policies:
+        </p>
+        <ul>
+          <li>
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+              Google Play Services &amp; Google Play Billing
+            </a>
+            (app distribution, in-app updates, and one-time in-app purchases)
+          </li>
+          <li>
+            <a href="https://support.google.com/admob/answer/6128543?hl=en" target="_blank" rel="noopener noreferrer">
+              Google AdMob &amp; User Messaging Platform (UMP)
+            </a>
+            (ad delivery and GDPR/regional privacy consent management)
+          </li>
+          <li>
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">
+              Google Analytics for Firebase, Firebase Crashlytics &amp; Firebase Remote Config
+            </a>
+            (usage analytics, crash reporting, and remote feature configuration)
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="log-data-heading">
+        <h2 id="log-data-heading">5. Log Data &amp; Diagnostics</h2>
+        <p>
+          When an error or crash occurs, or when third-party analytics and ad SDKs operate, diagnostic information
+          (&ldquo;Log Data&rdquo;) may be collected automatically through third-party tools such as Firebase
+          Crashlytics. This Log Data may include your device model, operating system version, IP address, app
+          configuration and state at the time of the crash, timestamps, and other diagnostic statistics.
+        </p>
+      </section>
+
+      <section aria-labelledby="cookies-heading">
+        <h2 id="cookies-heading">6. Cookies &amp; Advertising Identifiers</h2>
+        <p>
+          Auto Clicker does not use browser cookies directly. However, third-party advertising and analytics libraries
+          (such as Google AdMob and Firebase) may use device advertising IDs, app-set IDs, or similar technologies
+          to deliver ads, measure performance, and prevent fraud.
+        </p>
+        <p>
+          Where required by applicable law (such as in the EEA and UK), the app presents a consent prompt via Google
+          User Messaging Platform (UMP) before requesting personalized ads. You can also limit ad personalization or
+          reset your advertising ID in your Android device settings.
+        </p>
+      </section>
+
+      <section aria-labelledby="service-providers-heading">
+        <h2 id="service-providers-heading">7. Service Providers</h2>
+        <p>Third-party companies and services are integrated into the app for the following purposes:</p>
+        <ul>
+          <li>To facilitate and maintain our Service;</li>
+          <li>To process in-app purchases and verify entitlements via Google Play;</li>
+          <li>To display advertisements and manage regional consent;</li>
+          <li>To diagnose crashes and analyze aggregate app usage.</li>
+        </ul>
+        <p>
+          These third-party providers only process data as necessary to perform their designated services and are
+          governed by their respective privacy policies and legal obligations.
+        </p>
+      </section>
+
+      <section aria-labelledby="security-heading">
+        <h2 id="security-heading">8. Security</h2>
+        <p>
+          We value your trust and rely on standard platform protections and reputable third-party providers using
+          encrypted transport (HTTPS) where applicable. However, no method of electronic transmission or device
+          storage is 100% secure, and absolute security cannot be guaranteed.
+        </p>
+      </section>
+
+      <section aria-labelledby="links-heading">
+        <h2 id="links-heading">9. Links to Other Sites</h2>
+        <p>
+          This Service may contain links to external sites (such as tutorial videos or third-party privacy policies).
+          If you tap a third-party link, you will be directed to that external site, which is not operated by us. We
+          strongly advise reviewing the privacy policy of every external site you visit, as we have no control over
+          and assume no responsibility for their content or practices.
+        </p>
+      </section>
+
+      <section aria-labelledby="children-heading">
+        <h2 id="children-heading">10. Children&rsquo;s Privacy</h2>
+        <p>
+          Auto Clicker is not directed to children under the age of 13 (or the minimum age required by local law).
+          We do not knowingly collect personally identifiable information from children. If you are a parent or
+          guardian and believe your child has provided personal information, please contact us so we can take
+          appropriate action.
+        </p>
+      </section>
+
+      <section aria-labelledby="changes-heading">
+        <h2 id="changes-heading">11. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated
+          effective date. You are encouraged to review this page periodically.
+        </p>
+      </section>
+
+      <section aria-labelledby="contact-heading">
+        <h2 id="contact-heading">12. Contact Us</h2>
+        <p>
+          If you have any questions, privacy requests, or suggestions regarding this Privacy Policy, please contact
+          us at:
+        </p>
+        <ul>
+          <li>Email: <a href="mailto:farawayship.soft@gmail.com">farawayship.soft@gmail.com</a></li>
+          <li>Alternative Email: <a href="mailto:manhterry93@gmail.com">manhterry93@gmail.com</a></li>
+        </ul>
+      </section>
+    </main>
+    </div>
+
+    <footer>
+      &copy; 2026 Manh Pham (FarawayShip). All rights reserved.
+    </footer>
   </div>
-  <p><strong>Log Data</strong></p>
-  <p>
-    I want to inform you that whenever you
-    use my Service, in a case of an error in the app
-    I collect data and information (through third party
-    products) on your phone called Log Data. This Log Data may
-    include information such as your device Internet Protocol
-    (“IP”) address, device name, operating system version, the
-    configuration of the app when utilizing my Service,
-    the time and date of your use of the Service, and other
-    statistics.
-  </p>
-  <p><strong>Cookies</strong></p>
-  <p>
-    Cookies are files with a small amount of data that are
-    commonly used as anonymous unique identifiers. These are sent
-    to your browser from the websites that you visit and are
-    stored on your device's internal memory.
-  </p>
-  <p>
-    This Service does not use these “cookies” explicitly. However,
-    the app may use third party code and libraries that use
-    “cookies” to collect information and improve their services.
-    You have the option to either accept or refuse these cookies
-    and know when a cookie is being sent to your device. If you
-    choose to refuse our cookies, you may not be able to use some
-    portions of this Service.
-  </p>
-  <p><strong>Service Providers</strong></p>
-  <p>
-    I may employ third-party companies and
-    individuals due to the following reasons:
-  </p>
-  <ul>
-    <li>To facilitate our Service;</li>
-    <li>To provide the Service on our behalf;</li>
-    <li>To perform Service-related services; or</li>
-    <li>To assist us in analyzing how our Service is used.</li>
-  </ul>
-  <p>
-    I want to inform users of this Service
-    that these third parties have access to your Personal
-    Information. The reason is to perform the tasks assigned to
-    them on our behalf. However, they are obligated not to
-    disclose or use the information for any other purpose.
-  </p>
-  <p><strong>Security</strong></p>
-  <p>
-    I value your trust in providing us your
-    Personal Information, thus we are striving to use commercially
-    acceptable means of protecting it. But remember that no method
-    of transmission over the internet, or method of electronic
-    storage is 100% secure and reliable, and I cannot
-    guarantee its absolute security.
-  </p>
-  <p><strong>Links to Other Sites</strong></p>
-  <p>
-    This Service may contain links to other sites. If you click on
-    a third-party link, you will be directed to that site. Note
-    that these external sites are not operated by me.
-    Therefore, I strongly advise you to review the
-    Privacy Policy of these websites. I have
-    no control over and assume no responsibility for the content,
-    privacy policies, or practices of any third-party sites or
-    services.
-  </p>
-  <p><strong>Children’s Privacy</strong></p>
-  <p>
-    These Services do not address anyone under the age of 13.
-    I do not knowingly collect personally
-    identifiable information from children under 13 years of age. In the case
-    I discover that a child under 13 has provided
-    me with personal information, I immediately
-    delete this from our servers. If you are a parent or guardian
-    and you are aware that your child has provided us with
-    personal information, please contact me so that
-    I will be able to do necessary actions.
-  </p>
-  <p><strong>Changes to This Privacy Policy</strong></p>
-  <p>
-    I may update our Privacy Policy from
-    time to time. Thus, you are advised to review this page
-    periodically for any changes. I will
-    notify you of any changes by posting the new Privacy Policy on
-    this page.
-  </p>
-  <p>This policy is effective as of 2021-06-01</p>
-  <p><strong>Contact Us</strong></p>
-  <p>
-    If you have any questions or suggestions about my
-    Privacy Policy, do not hesitate to contact me at <b><i>farwawayship.soft@gmail.com</i></b> or <b><i>farawayship.soft@outlook.com</i></b>.
-  </p>
-  <p>This privacy policy page was created at <a href="https://privacypolicytemplate.net" target="_blank"
-      rel="noopener noreferrer">privacypolicytemplate.net </a>and modified/generated by <a
-      href="https://app-privacy-policy-generator.nisrulz.com/" target="_blank" rel="noopener noreferrer">App Privacy
-      Policy Generator</a></p>
 </body>
 
 </html>

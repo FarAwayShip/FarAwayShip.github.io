@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Terms of Service | Auto Clicker</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-page-light: #f8fafc;
+      --bg-page-dark: #0f172a;
+      --bg-surface-light: #ffffff;
+      --bg-surface-dark: #1e293b;
+      --bg-callout-light: #eff6ff;
+      --bg-callout-dark: #172554;
+
+      --text-primary-light: #0f172a;
+      --text-primary-dark: #f1f5f9;
+      --text-muted-light: #475569;
+      --text-muted-dark: #94a3b8;
+
+      --accent-light: #1d4ed8;
+      --accent-dark: #60a5fa;
+      --border-light: #cbd5e1;
+      --border-dark: #334155;
+
+      --bg-page: var(--bg-page-light);
+      --bg-surface: var(--bg-surface-light);
+      --bg-callout: var(--bg-callout-light);
+      --text-primary: var(--text-primary-light);
+      --text-muted: var(--text-muted-light);
+      --accent: var(--accent-light);
+      --border: var(--border-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: var(--bg-page-dark);
+        --bg-surface: var(--bg-surface-dark);
+        --bg-callout: var(--bg-callout-dark);
+        --text-primary: var(--text-primary-dark);
+        --text-muted: var(--text-muted-dark);
+        --accent: var(--accent-dark);
+        --border: var(--border-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+        --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+        --bg-callout: light-dark(var(--bg-callout-light), var(--bg-callout-dark));
+        --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+      }
+    }
+
+    html {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(0.75rem, 2.5dvw, 2rem) clamp(0.75rem, 2.5dvw, 1.5rem);
+    }
+
+    .container {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 72rem;
+      margin-inline: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(1.25rem, 3.5dvw, 2.75rem);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      padding-block-end: 1rem;
+      margin-block-end: 1.5rem;
+      border-block-end: 1px solid var(--border);
+      font-size: 0.9375rem;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 24px;
+      padding-block: 0.25rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .site-nav a[aria-current="page"] {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    .doc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem 2.5rem;
+      align-items: start;
+    }
+
+    .toc {
+      box-sizing: border-box;
+      padding: 1rem 1.125rem;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9375rem;
+    }
+
+    .toc-title {
+      margin-block: 0 0.625rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: grid;
+      gap: 0.375rem;
+    }
+
+    .toc a {
+      display: inline-block;
+      padding-block: 0.125rem;
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 900px) {
+      .doc-layout {
+        grid-template-columns: 16rem minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 1.5rem;
+      }
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.625rem, 1.25rem + 1.5dvw, 2.25rem);
+      line-height: 1.2;
+      margin-block: 0 0.5rem;
+      text-wrap: balance;
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      margin-block: 0 1.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.1875rem, 1.05rem + 0.5dvw, 1.375rem);
+      line-height: 1.3;
+      margin-block: 2rem 0.75rem;
+      text-wrap: balance;
+      scroll-margin-top: 1.5rem;
+    }
+
+    section:first-child h2 {
+      margin-block-start: 0;
+    }
+
+    p,
+    li {
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+
+    ul {
+      padding-inline-start: 1.375rem;
+    }
+
+    li + li {
+      margin-block-start: 0.5rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.2em;
+    }
+
+    :where(a, button):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .callout {
+      background-color: var(--bg-callout);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.125rem;
+      margin-block: 1.25rem;
+    }
+
+    .callout p {
+      margin: 0;
+    }
+
+    footer {
+      margin-block-start: 2.5rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    @media (forced-colors: active) {
+      .container,
+      .site-nav,
+      .toc,
+      footer {
+        border-color: CanvasText;
+      }
+
+      .callout {
+        border-inline-start-color: Highlight;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+
+      .container {
+        border: none;
+        padding: 0;
+      }
+
+      .site-nav,
+      .toc {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <nav class="site-nav" aria-label="Legal documents">
+        <a href="../privacy/auto_clicker.html">Privacy Policy</a>
+        <a href="auto_clicker.html" aria-current="page">Terms of Service</a>
+      </nav>
+      <h1>Terms of Service</h1>
+      <p class="meta">
+        App: <strong>Auto Clicker</strong> (<code>com.plitto.autoscroll.autoclicker</code>) &middot;
+        Effective date: <time datetime="2026-12-03">December 3, 2026</time>
+      </p>
+    </header>
+
+    <div class="doc-layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#acceptance-heading">Acceptance of Terms</a></li>
+          <li><a href="#license-heading">License &amp; Permitted Use</a></li>
+          <li><a href="#user-responsibility-heading">User Responsibility</a></li>
+          <li><a href="#permissions-heading">Permissions &amp; Functionality</a></li>
+          <li><a href="#scripts-heading">User Scripts &amp; Local Content</a></li>
+          <li><a href="#iap-ads-heading">Ads &amp; In-App Purchases</a></li>
+          <li><a href="#updates-heading">Updates &amp; Modifications</a></li>
+          <li><a href="#ip-heading">Intellectual Property</a></li>
+          <li><a href="#disclaimer-heading">Disclaimer of Warranties</a></li>
+          <li><a href="#liability-heading">Limitation of Liability</a></li>
+          <li><a href="#termination-heading">Termination</a></li>
+          <li><a href="#changes-heading">Changes to These Terms</a></li>
+          <li><a href="#contact-heading">Contact Us</a></li>
+        </ol>
+      </nav>
+
+      <main>
+      <section aria-labelledby="acceptance-heading">
+        <h2 id="acceptance-heading">1. Acceptance of Terms</h2>
+        <p>
+          By downloading, installing, or using <strong>Auto Clicker</strong> (the &ldquo;App&rdquo; or
+          &ldquo;Service&rdquo;), provided by <strong>Manh Pham</strong> (<strong>FarawayShip</strong>,
+          &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), you agree to be bound by these Terms of
+          Service (&ldquo;Terms&rdquo;) and our <a href="../privacy/auto_clicker.html">Privacy Policy</a>. If you do not agree to
+          these Terms, do not install or use the App.
+        </p>
+      </section>
+
+      <section aria-labelledby="license-heading">
+        <h2 id="license-heading">2. License and Permitted Use</h2>
+        <p>
+          Subject to your compliance with these Terms, we grant you a limited, non-exclusive, non-transferable,
+          revocable license to download and use the App on Android devices that you own or control for personal,
+          lawful purposes.
+        </p>
+        <p>You agree that you will not:</p>
+        <ul>
+          <li>Copy, modify, distribute, sell, sublicense, or commercially exploit the App or any part of it;</li>
+          <li>Reverse engineer, decompile, disassemble, or attempt to extract the App&rsquo;s source code, except to the extent permitted by applicable law;</li>
+          <li>Bypass, tamper with, or disable advertisements, billing checks, or VIP entitlement controls;</li>
+          <li>Use the App for any unlawful, fraudulent, abusive, or harmful activity.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="user-responsibility-heading">
+        <h2 id="user-responsibility-heading">3. User Responsibility &amp; Third-Party Apps</h2>
+        <div class="callout">
+          <p>
+            <strong>Your Responsibility:</strong> Auto Clicker only performs touch and swipe gestures that you
+            configure. You are solely responsible for how you use the App and for complying with the terms, rules,
+            and policies of any third-party apps, websites, or games you interact with.
+          </p>
+        </div>
+        <p>
+          Some third-party services or online games may restrict or prohibit automated input tools. We are not
+          responsible for any account warnings, suspensions, bans, lost progress, or unintended actions inside
+          third-party applications resulting from your use of Auto Clicker.
+        </p>
+      </section>
+
+      <section aria-labelledby="permissions-heading">
+        <h2 id="permissions-heading">4. Permissions and Device Functionality</h2>
+        <p>
+          To function properly, the App relies on Android system permissions that you must explicitly enable,
+          including <strong>Accessibility Service</strong> (to dispatch configured taps and swipes) and
+          <strong>Display over other apps</strong> (to show the floating menu and action markers), as well as
+          optional file/storage permissions when importing or exporting scripts.
+        </p>
+        <p>
+          Because gesture timing, overlay rendering, and background service stability depend on your device
+          manufacturer, Android version, and battery optimization settings, uninterrupted operation across all
+          devices and ROMs cannot be guaranteed.
+        </p>
+      </section>
+
+      <section aria-labelledby="scripts-heading">
+        <h2 id="scripts-heading">5. User Scripts and Local Content</h2>
+        <p>
+          You retain full ownership and responsibility for any automation scripts or configurations you create,
+          save, import, or share using the App. You are solely responsible for backing up your scripts and for
+          verifying the safety and behavior of any script files you import from external sources before running them.
+        </p>
+      </section>
+
+      <section aria-labelledby="iap-ads-heading">
+        <h2 id="iap-ads-heading">6. Advertisements &amp; In-App Purchases</h2>
+        <p>
+          Auto Clicker is free to download and supported by third-party advertisements. We may also offer optional
+          one-time in-app purchases (such as removing ads or upgrading to VIP features) processed through
+          <strong>Google Play Billing</strong>.
+        </p>
+        <ul>
+          <li>All payments, taxes, and billing inquiries are handled by Google Play under Google Play&rsquo;s Terms of Service.</li>
+          <li>Refund requests and cancellation rights (including any applicable statutory withdrawal rights for digital content in your jurisdiction, such as the EEA or UK) are governed by Google Play&rsquo;s refund policies and applicable consumer protection laws. If you encounter an issue restoring a previous purchase on the same Google account, please contact us for assistance.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="updates-heading">
+        <h2 id="updates-heading">7. Updates and Modifications</h2>
+        <p>
+          We may release updates, bug fixes, or feature adjustments (including changes managed via Google Play or
+          Firebase Remote Config) from time to time. We reserve the right to modify, suspend, or discontinue any
+          part of the App at any time without prior notice or liability.
+        </p>
+      </section>
+
+      <section aria-labelledby="ip-heading">
+        <h2 id="ip-heading">8. Intellectual Property</h2>
+        <p>
+          All rights, title, and interest in and to the App—including its software code, visual design, icons,
+          trademarks, and documentation (excluding user-created scripts and third-party open-source or SDK
+          components)—remain the property of Manh Pham (FarawayShip).
+        </p>
+      </section>
+
+      <section aria-labelledby="disclaimer-heading">
+        <h2 id="disclaimer-heading">9. Disclaimer of Warranties</h2>
+        <p>
+          THE APP IS PROVIDED &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo; WITHOUT WARRANTIES OF ANY KIND,
+          WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+          PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE APP WILL BE ERROR-FREE,
+          UNINTERRUPTED, OR COMPATIBLE WITH EVERY DEVICE OR THIRD-PARTY APPLICATION.
+        </p>
+      </section>
+
+      <section aria-labelledby="liability-heading">
+        <h2 id="liability-heading">10. Limitation of Liability</h2>
+        <p>
+          TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL MANH PHAM (FARAWAYSHIP) BE LIABLE FOR
+          ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROFITS,
+          ACCOUNTS, OR GOODWILL ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF OR INABILITY TO USE THE APP, EVEN
+          IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+        </p>
+        <p>
+          Nothing in these Terms excludes or limits any warranty, guarantee, or consumer right that cannot lawfully be
+          excluded or limited under applicable law in your country or region (including mandatory consumer protection
+          laws in the European Economic Area and the United Kingdom).
+        </p>
+      </section>
+
+      <section aria-labelledby="termination-heading">
+        <h2 id="termination-heading">11. Termination</h2>
+        <p>
+          These Terms remain effective until terminated. You may stop using the App at any time by uninstalling it.
+          Your license to use the App terminates automatically if you breach any provision of these Terms.
+        </p>
+      </section>
+
+      <section aria-labelledby="changes-heading">
+        <h2 id="changes-heading">12. Changes to These Terms</h2>
+        <p>
+          We may update these Terms from time to time. Updated Terms will be posted on this page with a revised
+          effective date. Your continued use of the App after changes take effect constitutes acceptance of the
+          updated Terms.
+        </p>
+      </section>
+
+      <section aria-labelledby="contact-heading">
+        <h2 id="contact-heading">13. Contact Us</h2>
+        <p>If you have any questions about these Terms of Service, please contact us at:</p>
+        <ul>
+          <li>Email: <a href="mailto:farawayship.soft@gmail.com">farawayship.soft@gmail.com</a></li>
+          <li>Alternative Email: <a href="mailto:manhterry93@gmail.com">manhterry93@gmail.com</a></li>
+        </ul>
+      </section>
+    </main>
+    </div>
+
+    <footer>
+      &copy; 2026 Manh Pham (FarawayShip). All rights reserved.
+    </footer>
+  </div>
+</body>
+
+</html>
